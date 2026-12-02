@@ -1,0 +1,13 @@
+pip
+fastapi
+uvicorn[standard]
+dependency-injector
+requests
+pymongo[srv]
+python-dotenv
+python-multipart
+#pyjwt
+#bcrypt==4.0.1
+#passlib[bcrypt]
+#cryptography
+setuptools
