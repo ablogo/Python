@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware
+from datetime import datetime
 from dotenv import load_dotenv
 import os
 
@@ -38,3 +39,8 @@ app.include_router(chat_router.router)
 @app.get("/")
 async def main():
     return { "message": "Learning python" }
+
+#Health route
+@app.get("/health")
+async def health():
+    return datetime.now()
