@@ -6,3 +6,4 @@ Projects
 ---------
 * automation-scripts: scripts to automate task and processes.
 * ws-server: websocket server used for a chat program.
+* chat-service: microservice for managing chat messages.
