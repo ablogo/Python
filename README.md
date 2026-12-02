@@ -1,2 +1,8 @@
-# MessageBroker
-Message broker
+Python
+-------
+This repository is using to explore and learn Python language.
+
+Projects
+---------
+* automation-scripts: scripts to automate task and processes.
+* ws-server: websocket server used for a chat program.
