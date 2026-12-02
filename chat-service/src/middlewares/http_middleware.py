@@ -20,8 +20,8 @@ class HttpMiddleware:
             headers = MutableHeaders(scope=scope)
 
             if method != "OPTIONS":
-                requested_token = headers["Authorization"]
-                is_token_valid, email = await verify_token(requested_token)
+                requested_token = headers.get("Authorization")
+                is_token_valid, email = await verify_token(requested_token.__str__())
                 
                 if is_token_valid:
                     headers["email"] = str(email)
