@@ -1,18 +1,16 @@
 name: Create and publish Docker image CI
 
 on:
-  push:
-    branches:
-      -  "main"
-    paths-ignore:
-      - 'README.md'
-      - '.gitignore'
   workflow_dispatch:
-  pull_request:
-    branches: [ "main" ]
-    paths-ignore:
-      - 'README.md'
-      - '.gitignore'
+    inputs:
+      deploy_project:
+        description: 'What project should be deployed?'
+        required: true
+        type: choice
+        default: ''
+        options:
+          - ws-server
+          - chat-service
 
 env:
   REGISTRY: ghcr.io
@@ -33,7 +31,8 @@ jobs:
         id: get-version
         run: |
           # Extract version from file
-          VERSION=$(awk -F'=' '/^__version__=/ {print $2}' ./src/__init__.py)
+          PATH=$(echo "./${{inputs.deploy_project}}/src/__init__.py ")
+          VERSION=$(awk -F'=' '/^__version__=/ {print $2}' echo "$PATH")
 
           # Format version string for Docker tags
           CLEAN_VERSION=$(echo "$VERSION" | sed 's/[^a-zA-Z0-9.]//g')
@@ -42,7 +41,7 @@ jobs:
           echo "version=${CLEAN_VERSION}" >> $GITHUB_OUTPUT
 
           # Extract name from file
-          NAME=$(awk -F'=' '/^__name__=/ {print $2}' ./src/__init__.py)
+          NAME=$(awk -F'=' '/^__name__=/ {print $2}' echo "$PATH")
 
           # Format name string for Docker tags
           CLEAN_NAME=$(echo "$NAME" | sed 's/[^a-zA-Z0-9.-]//g')
